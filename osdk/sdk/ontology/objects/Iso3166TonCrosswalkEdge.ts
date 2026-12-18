@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePhase } from './CompliancePhase.js';
+import type { Iso3166TonConceptNode } from './Iso3166TonConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatutoryInstrument {
+export namespace Iso3166TonCrosswalkEdge {
   export type PropertyKeys =
-    | 'amendmentDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'enactmentDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'instrumentId'
-    | 'instrumentName'
-    | 'instrumentType'
-    | 'issuingAuthority'
-    | 'phaseId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly compliancePhase: $SingleLinkAccessor<CompliancePhase>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166TonConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmendmentDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amendmentDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace StatutoryInstrument {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EnactmentDate'
+     *   display name: 'EgressPermitted'
      */
-    readonly enactmentDate: $PropType['timestamp'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace StatutoryInstrument {
     /**
      *   property status: active
      *
-     *   display name: 'InstrumentId'
+     *   display name: 'MappingRelation'
      */
-    readonly instrumentId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InstrumentName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly instrumentName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InstrumentType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly instrumentType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'TargetConceptCode'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace StatutoryInstrument {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatutoryInstrument, StatutoryInstrument.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TonCrosswalkEdge, Iso3166TonCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatutoryInstrument.Props = keyof StatutoryInstrument.Props,
-  > = $Osdk.Instance<StatutoryInstrument, OPTIONS, K>;
+    K extends keyof Iso3166TonCrosswalkEdge.Props = keyof Iso3166TonCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166TonCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatutoryInstrument.Props = keyof StatutoryInstrument.Props,
+    K extends keyof Iso3166TonCrosswalkEdge.Props = keyof Iso3166TonCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatutoryInstrument extends $ObjectTypeDefinition {
+export interface Iso3166TonCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatutoryInstrument';
-  primaryKeyApiName: 'instrumentId';
+  apiName: 'Iso3166TonCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatutoryInstrument.ObjectSet;
-    props: StatutoryInstrument.Props;
-    linksType: StatutoryInstrument.Links;
-    strictProps: StatutoryInstrument.StrictProps;
-    requiredProps: 'instrumentId';
-    apiName: 'StatutoryInstrument';
-    description: 'A legislative or regulatory instrument cited in the compliance framework, managed via the statute/facts.cljk module.';
-    displayName: 'Statutory Instrument';
+    objectSet: Iso3166TonCrosswalkEdge.ObjectSet;
+    props: Iso3166TonCrosswalkEdge.Props;
+    linksType: Iso3166TonCrosswalkEdge.Links;
+    strictProps: Iso3166TonCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166TonCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-TON concepts to external registries.';
+    displayName: 'ISO3166-TON Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface StatutoryInstrument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      compliancePhase: $ObjectMetadata.Link<CompliancePhase, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166TonConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'instrumentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmendmentDate'
+       *   display name: 'CanonicalTargetId'
        */
-      amendmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface StatutoryInstrument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnactmentDate'
+       *   display name: 'EgressPermitted'
        */
-      enactmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface StatutoryInstrument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstrumentId'
+       *   display name: 'MappingRelation'
        */
-      instrumentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InstrumentName'
+       *   display name: 'OntologyVerificationState'
        */
-      instrumentName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InstrumentType'
+       *   display name: 'RepositoryAnchorId'
        */
-      instrumentType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'TargetConceptCode'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'TargetSchemeCode'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface StatutoryInstrument extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StatutoryInstrument';
+    rid: 'ri.Iso3166TonCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'instrumentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatutoryInstrument = {
+export const Iso3166TonCrosswalkEdge = {
   type: 'object',
-  apiName: 'StatutoryInstrument',
+  apiName: 'Iso3166TonCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'instrumentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatutoryInstrument',
+    rid: 'ri.Iso3166TonCrosswalkEdge',
   },
-} satisfies StatutoryInstrument & { internalDoNotUseMetadata: { rid: string } } as StatutoryInstrument;
+} satisfies Iso3166TonCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166TonCrosswalkEdge;
